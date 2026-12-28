@@ -1,0 +1,39 @@
+name: Kiểm thử và phát hành
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '27 2 28 1-7 *'
+permissions:
+  contents: read
+concurrency: public-release
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Kiểm thử và đóng gói
+        run: |
+          node --test
+          node build.js
+      - name: Chỉ phát hành phiên bản chưa có
+        if: github.ref == 'refs/heads/main' && github.repository_owner == 'soisangnew'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" && $(TZ=Asia/Ho_Chi_Minh date +%F) > 2027-07-28 ]]; then exit 0; fi
+          version="$(node -p 'require("./package.json").version')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "$tag already published"; exit 0; fi
+          asset="dist/Soi-Am.html"
+          test -s "$asset"
+          sum="$(sha256sum "$asset" | cut -d' ' -f1)"
+          gh release create "$tag" "$asset" --target "$GITHUB_SHA" --title "$tag" --notes "Bản ngoại tuyến đã qua kiểm thử tự động. Tải tệp HTML rồi mở trong trình duyệt. Mã SHA-256 của tệp là $sum."

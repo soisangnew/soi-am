@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soi Âm · Kiểm tra bản thu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><strong><span aria-hidden="true">▂▆█▅▂</span> Soi Âm</strong><span>Xử lý trên thiết bị</span></header>
+<div class="lead">
+ <div><h1>Kiểm tra bản thu</h1><p id="status" role="status">Chọn tệp âm thanh để xem dạng sóng, mức đỉnh và khoảng lặng.</p></div>
+ <div class="buttons"><button id="demo">Dữ liệu mẫu</button><button id="choose" class="primary">Mở tệp âm thanh</button></div>
+ <input type="file" id="file" accept="audio/*,.wav,.mp3,.flac,.m4a,.ogg" hidden>
+</div>
+<section>
+ <div class="row"><h2 id="title">Chưa có bản thu</h2><span id="duration">00:00.000</span></div>
+ <canvas id="wave" width="1600" height="270" aria-label="Dạng sóng. Phần màu vàng là khoảng lặng."></canvas>
+ <div class="row legend"><span>▬ Biên độ</span><span>▰ Khoảng lặng</span></div>
+ <audio id="player" controls hidden></audio>
+ <div class="metrics">
+  <div>Mức đỉnh<output id="peak">—</output></div>
+  <div>RMS<output id="rms">—</output></div>
+  <div>Mẫu chạm ngưỡng<output id="over">—</output></div>
+  <div>Tổng thời gian lặng<output id="quiet">—</output></div>
+ </div>
+</section>
+<div class="filters">
+ <label>Ngưỡng lặng<select id="threshold"><option>-60</option><option>-50</option><option selected>-45</option><option>-40</option><option>-30</option></select> dBFS</label>
+ <label>Tối thiểu<select id="minimum"><option>0.2</option><option selected>0.5</option><option>1</option><option>2</option></select> giây</label>
+ <button id="save" disabled>Tải CSV ↓</button>
+</div>
+<section>
+ <h2 id="summary">Khoảng lặng</h2>
+ <div id="spans"><p>Mỗi dòng sẽ hiển thị điểm đầu, điểm cuối và thời lượng.</p></div>
+</section>
+<footer>Đo theo cửa sổ 20 ms · Tối đa 40 MiB mỗi tệp · Không tải bản thu lên mạng</footer>
+</main>
+<script src="src.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

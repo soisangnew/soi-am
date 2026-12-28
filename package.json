@@ -1,0 +1,14 @@
+{
+  "name": "soi-am",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "main": "src.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js"
+  }
+}
